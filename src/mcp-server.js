@@ -11,7 +11,7 @@ const TOOLS = [
   {
     name: 'showdoc_fetch_page',
     description:
-      '读取私有 ShowDoc 页面：输入一条 ShowDoc 链接（如 https://showdoc.example.com/web/#/513305/6935），返回页面标题、正文 Markdown，并把正文中的图片下载到本地。当 TAPD 需求或评论里贴出 ShowDoc 接口文档链接时，应调用本工具获取接口定义，不要猜测接口字段。',
+      '读取私有 ShowDoc 页面：输入一条 ShowDoc 链接（如 https://showdoc.example.com/web/#/123456/7890），返回页面标题、正文 Markdown，并把正文中的图片下载到本地。当 TAPD 需求或评论里贴出 ShowDoc 接口文档链接时，应调用本工具获取接口定义，不要猜测接口字段。',
     inputSchema: {
       type: 'object',
       properties: {

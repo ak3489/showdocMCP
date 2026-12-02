@@ -52,7 +52,7 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
 ## 使用
 
 ```
-接口文档：https://showdoc.dev.dazesoft.cn/web/#/513305/6935
+接口文档：https://showdoc.example.com/web/#/123456/7890
 按这个接口实现用户列表页
 ```
 
@@ -75,7 +75,7 @@ AI 会调用 `showdoc_fetch_page`，返回：
 
 ```bash
 cd G:/gcz/showdoc-mcp
-SHOWDOC_USER_TOKEN=你的token node src/cli.js "https://showdoc.dev.dazesoft.cn/web/#/513305/6935"
+SHOWDOC_USER_TOKEN=你的token node src/cli.js "https://showdoc.example.com/web/#/123456/7890"
 ```
 
 ```text
@@ -91,7 +91,7 @@ SHOWDOC_USER_TOKEN=你的token node src/cli.js "https://showdoc.dev.dazesoft.cn/
 
 ```text
 ~/.showdoc-fetcher/
-└── 6935/
+└── 7890/
     ├── page.md          # 完整 Markdown，图片用相对路径引用
     └── images/
         ├── 01.png

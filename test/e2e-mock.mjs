@@ -44,8 +44,8 @@ const server = createServer((req, res) => {
       }
 
       const pages = {
-        '6935': {
-          page_id: 6935,
+        '7890': {
+          page_id: 7890,
           page_title: '用户接口',
           addtime: 1700000000,
           updatetime: '2026-12-01 10:00:00',
@@ -73,7 +73,7 @@ const server = createServer((req, res) => {
             info: {
               title: '列表',
               method: 'get',
-              url: 'http://localhost:9502/system/packInfo/detail?packId=PACK-260129001',
+              url: 'http://localhost:8080/api/example/detail?packId=PACK-260129001',
               description: '',
             },
             request: {
@@ -125,12 +125,12 @@ const origin = `http://127.0.0.1:${port}`;
 const tmpRoot = await mkdtemp(path.join(os.tmpdir(), 'showdoc-e2e-'));
 
 try {
-  assert.equal(parseShowDocUrl(`${origin}/web/#/513305/6935`).pageId, '6935');
-  assert.equal(parseShowDocUrl(`${origin}/web/#/513305/6935`).itemId, '513305');
+  assert.equal(parseShowDocUrl(`${origin}/web/#/123456/7890`).pageId, '7890');
+  assert.equal(parseShowDocUrl(`${origin}/web/#/123456/7890`).itemId, '123456');
   assert.equal(parseShowDocUrl(`${origin}/doc/web/#/3/2587`).apiBase, `${origin}/doc/server/index.php`);
 
   // 1. user_token 成功，Markdown 页面，相对/绝对图片各一张
-  const first = await fetchShowDocPage(`${origin}/web/#/513305/6935`, {
+  const first = await fetchShowDocPage(`${origin}/web/#/123456/7890`, {
     config: { userToken: 'good-token' },
     outputDir: tmpRoot,
   });
@@ -142,22 +142,22 @@ try {
   assert.match(first.markdown, /!\[字段截图\]\(images\/01\.png\)/);
   assert.match(first.markdown, /\| id \| int \| 用户 ID \|/);
 
-  const pageImages = (await readdir(path.join(tmpRoot, '6935', 'images'))).sort();
+  const pageImages = (await readdir(path.join(tmpRoot, '7890', 'images'))).sort();
   assert.deepEqual(pageImages, ['01.png', '02.png']);
-  assert.ok((await readFile(path.join(tmpRoot, '6935', 'images', '01.png'))).equals(PNG));
+  assert.ok((await readFile(path.join(tmpRoot, '7890', 'images', '01.png'))).equals(PNG));
 
-  const saved = await readFile(path.join(tmpRoot, '6935', 'page.md'), 'utf8');
+  const saved = await readFile(path.join(tmpRoot, '7890', 'page.md'), 'utf8');
   assert.match(saved, /- 认证方式：user_token/);
 
   // 2. 坏 user_token 回退到 api_key/api_token
-  const second = await fetchShowDocPage(`${origin}/web/#/513305/6935`, {
+  const second = await fetchShowDocPage(`${origin}/web/#/123456/7890`, {
     config: { userToken: 'bad-token', apiKey: 'good-key', apiToken: 'good-secret' },
     outputDir: tmpRoot,
   });
   assert.equal(second.auth, 'api_key+api_token');
 
   // 3. Cookie 认证 + HTML 页面转换
-  const third = await fetchShowDocPage(`${origin}/web/#/513305/7000`, {
+  const third = await fetchShowDocPage(`${origin}/web/#/123456/7000`, {
     config: { cookie: 'sid=good' },
     outputDir: tmpRoot,
   });
@@ -169,12 +169,12 @@ try {
   assert.ok(imageRequests.some((item) => item.cookie.includes('sid=good')), '图片请求应带 Cookie');
 
   // 4. RunAPI 页面（HTML 实体编码的 JSON）应转成结构化 Markdown
-  const runApi = await fetchShowDocPage(`${origin}/web/#/513305/8000`, {
+  const runApi = await fetchShowDocPage(`${origin}/web/#/123456/8000`, {
     config: { userToken: 'good-token' },
     outputDir: tmpRoot,
   });
   assert.match(runApi.markdown, /## 列表/);
-  assert.match(runApi.markdown, /GET http:\/\/localhost:9502\/system\/packInfo\/detail/);
+  assert.match(runApi.markdown, /GET http:\/\/localhost:8080\/api\/example\/detail/);
   assert.match(runApi.markdown, /\| packId \| string \| 是 \|/);
   assert.match(runApi.markdown, /### 响应字段/);
   assert.match(runApi.markdown, /```json/);
@@ -182,7 +182,7 @@ try {
   assert.equal(runApi.imageCount, 0);
 
   // 5. 全部凭证无效时报出权限错误
-  await assert.rejects(    fetchShowDocPage(`${origin}/web/#/513305/6935`, {
+  await assert.rejects(    fetchShowDocPage(`${origin}/web/#/123456/7890`, {
       config: { userToken: 'bad-token', apiKey: 'bad', apiToken: 'bad' },
       outputDir: tmpRoot,
       downloadImages: false,
