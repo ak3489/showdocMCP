@@ -1,0 +1,18 @@
+{
+  "name": "showdoc-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fetch private ShowDoc pages by URL as Markdown with images downloaded locally, exposed as an MCP tool.",
+  "type": "module",
+  "bin": {
+    "showdoc-fetch": "src/cli.js"
+  },
+  "scripts": {
+    "fetch": "node src/cli.js",
+    "mcp": "node src/mcp-server.js",
+    "test": "node test/e2e-mock.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
