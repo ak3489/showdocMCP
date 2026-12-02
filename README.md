@@ -29,7 +29,7 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
   "mcpServers": {
     "showdoc": {
       "command": "node",
-      "args": ["G:/gcz/showdoc-mcp/src/mcp-server.js"],
+      "args": ["<仓库路径>/src/mcp-server.js"],
       "env": {
         "SHOWDOC_USER_TOKEN": "粘贴你的 user_token"
       }
@@ -37,6 +37,8 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
   }
 }
 ```
+
+把 `<仓库路径>` 换成你克隆本仓库的位置，`/src/mcp-server.js` 不要改。Windows 用正斜杠，如 `D:/code/showdoc-mcp`；macOS / Linux 用绝对路径，如 `/Users/you/code/showdoc-mcp`。
 
 可选环境变量：
 
@@ -74,7 +76,7 @@ AI 会调用 `showdoc_fetch_page`，返回：
 配置 MCP 前，建议先跑一次确认凭证有效：
 
 ```bash
-cd G:/gcz/showdoc-mcp
+cd <仓库路径>
 SHOWDOC_USER_TOKEN=你的token node src/cli.js "https://showdoc.example.com/web/#/123456/7890"
 ```
 
