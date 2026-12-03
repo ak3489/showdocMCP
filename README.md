@@ -46,6 +46,22 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
 "args": ["D:/code/showdoc-mcp/src/mcp-server.js"]
 ```
 
+想让抓取结果落在仓库目录而不是默认的 `~/.showdoc-fetcher`，在 `env` 里加一行：
+
+```json
+"SHOWDOC_OUTPUT_DIR": "<仓库路径>/.showdoc-fetcher"
+```
+
+同样把 `<仓库路径>` 换成你克隆本仓库的位置。Windows 用正斜杠，如 `D:/code/showdoc-mcp/.showdoc-fetcher`；macOS / Linux 用绝对路径，如 `/Users/you/code/showdoc-mcp/.showdoc-fetcher`。
+
+假设仓库克隆在 `D:/code/showdoc-mcp`，`SHOWDOC_OUTPUT_DIR` 就写成：
+
+```json
+"SHOWDOC_OUTPUT_DIR": "D:/code/showdoc-mcp/.showdoc-fetcher"
+```
+
+该目录已加入 `.gitignore`，不会误提交。不加这一行则使用默认值 `~/.showdoc-fetcher`。
+
 可选环境变量：
 
 | 变量 | 说明 | 默认值 |
