@@ -31,7 +31,8 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
       "command": "node",
       "args": ["<仓库路径>/src/mcp-server.js"],
       "env": {
-        "SHOWDOC_USER_TOKEN": "粘贴你的 user_token"
+        "SHOWDOC_USER_TOKEN": "粘贴你的 user_token",
+        "SHOWDOC_OUTPUT_DIR": "<仓库路径>/.showdoc-fetcher"
       }
     }
   }
@@ -46,7 +47,7 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
 "args": ["D:/code/showdoc-mcp/src/mcp-server.js"]
 ```
 
-想让抓取结果落在仓库目录而不是默认的 `~/.showdoc-fetcher`，在 `env` 里加一行：
+上面的 `env` 已把输出目录放进仓库（默认是 `~/.showdoc-fetcher`），这一行就是：
 
 ```json
 "SHOWDOC_OUTPUT_DIR": "<仓库路径>/.showdoc-fetcher"
