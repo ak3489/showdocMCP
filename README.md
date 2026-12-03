@@ -61,7 +61,7 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
 "SHOWDOC_OUTPUT_DIR": "D:/code/showdoc-mcp/.showdoc-fetcher"
 ```
 
-该目录已加入 `.gitignore`，不会误提交。不加这一行则使用默认值 `~/.showdoc-fetcher`。
+该目录已加入 `.gitignore`，不会误提交。不加这一行则使用默认值 `~/.showdoc-fetcher`，Windows 下即 `C:\Users\用户名\.showdoc-fetcher`。
 
 可选环境变量：
 
@@ -70,7 +70,7 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
 | `SHOWDOC_USER_TOKEN` | 个人令牌（推荐） | — |
 | `SHOWDOC_API_KEY` / `SHOWDOC_API_TOKEN` | 项目级凭证 | — |
 | `SHOWDOC_COOKIE` | 浏览器登录 Cookie，兜底 | — |
-| `SHOWDOC_OUTPUT_DIR` | Markdown 与图片的输出根目录 | `~/.showdoc-fetcher` |
+| `SHOWDOC_OUTPUT_DIR` | Markdown 与图片的输出根目录 | `~/.showdoc-fetcher`（Windows 如 `C:\Users\用户名\.showdoc-fetcher`） |
 
 保存后展开 `showdoc` 服务，能看到 `showdoc_fetch_page` 即连接成功。
 
