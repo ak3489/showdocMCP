@@ -40,6 +40,12 @@ ShowDoc 页面需要登录，AI 直接访问链接拿不到内容。本工具通
 
 把 `<仓库路径>` 换成你克隆本仓库的位置，`/src/mcp-server.js` 不要改。Windows 用正斜杠，如 `D:/code/showdoc-mcp`；macOS / Linux 用绝对路径，如 `/Users/you/code/showdoc-mcp`。
 
+假设仓库克隆在 `D:/code/showdoc-mcp`，`args` 就写成：
+
+```json
+"args": ["D:/code/showdoc-mcp/src/mcp-server.js"]
+```
+
 可选环境变量：
 
 | 变量 | 说明 | 默认值 |
